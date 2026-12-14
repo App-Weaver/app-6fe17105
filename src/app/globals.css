@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #faf7f2;
+  --surface: #ffffff;
+  --surface-muted: #f4eee4;
+  --border-warm: #e6ddd0;
+  --border-strong: #d3c5b1;
+  --ink: #1e2421;
+  --ink-muted: #56615b;
+  --pine: #1b5e4b;
+  --pine-dark: #144738;
+  --pine-soft: #e6f2ee;
+  --terracotta: #c84b31;
+  --terracotta-soft: #fbece8;
+  --gold: #c9963b;
+  --gold-soft: #fbf4e4;
+}
+
+@theme inline {
+  --color-background: var(--bg-ivory);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--ink);
+  background-image: radial-gradient(
+    rgba(27, 94, 75, 0.045) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stepSwap {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-step-swap {
+  animation: stepSwap 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-dash-flow {
+  animation: dashFlow 1.8s linear infinite;
+}
+
+.card-interactive {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px -12px rgba(27, 94, 75, 0.16);
+}
+
+.btn-press {
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.btn-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
